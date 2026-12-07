@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Recurso Educativo Digital interactivo de OHM MAKER para aprender y experimentar con la Ley de Ohm.">
+<title>OHM MAKER | Laboratorio interactivo de la Ley de Ohm</title>
+<style>
+:root{--bg:#eef6f8;--bg2:#dcedf1;--panel:#fff;--text:#0a2231;--muted:#40596a;--accent:#087c75;--warm:#a8520a;--line:#8fbac4;--soft:#e1f0f2;--ok:#08783b;--bad:#b3261e;--shadow:0 12px 35px #07344818}
+:root[data-theme="dark"]{--bg:#04111c;--bg2:#123b50;--panel:#102f42;--text:#f4f8fb;--muted:#c5d6df;--accent:#55d9cc;--warm:#ffad5c;--line:#2a6877;--soft:#0b2638;--ok:#b7f36b;--bad:#ff9a92;--shadow:0 12px 35px #0005}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,var(--bg2),var(--bg) 65%);background-attachment:fixed;color:var(--text);font:16px/1.6 Arial,Helvetica,sans-serif}
+button,input,textarea{font:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:10;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px max(16px,calc((100vw - 1180px)/2))}
+.brand-mini{font-weight:900;letter-spacing:.12em;white-space:nowrap}
+.progress{height:9px;border-radius:20px;background:var(--soft);overflow:hidden;flex:1}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--warm));transition:width .25s}
+.top small{white-space:nowrap;color:var(--muted)}
+.tool{border:1px solid var(--line);background:var(--soft);color:var(--text);padding:6px 10px;border-radius:9px;cursor:pointer}
+.shell{max-width:1180px;margin:auto;padding:22px 18px 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px}
+.sidebar{position:sticky;top:75px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.sidebar h2{font-size:1rem;margin:2px 8px 10px;color:var(--accent)}
+.navbtn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:transparent;color:var(--text);padding:10px;border-radius:11px;cursor:pointer;margin:3px 0}
+.navbtn:hover,.navbtn[aria-current="step"]{background:var(--soft);border-color:var(--line)}
+.navnum{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:bold;flex:none}
+.navbtn.done .navnum{background:var(--accent);color:#06242a}
+.content{min-width:0}
+.hero,.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow)}
+.hero{text-align:center;overflow:hidden;position:relative}
+.kicker{color:var(--warm);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;letter-spacing:.04em;margin:8px 0}
+.tagline{font-size:1.15rem;color:var(--accent);font-weight:bold}
+.subtitle{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:7px 16px;margin:12px 0}
+.circuit-art{max-width:560px;width:100%;margin:18px auto 4px;display:block}
+.hero p{max-width:680px;margin:10px auto}
+h2{color:var(--accent);font-size:1.45rem;margin:0 0 12px}
+h3{margin:16px 0 6px}
+.section{margin-top:18px}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;color:var(--muted);font-size:.9rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.concept{background:var(--soft);border:1px solid var(--line);border-radius:15px;padding:16px;text-align:center}
+.concept .symbol{font-size:2rem;font-weight:900;color:var(--warm)}
+.concept strong{display:block;font-size:1.1rem}
+.callout{background:var(--soft);border-left:4px solid var(--warm);padding:12px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+.formula{font-size:clamp(1.5rem,4vw,2.4rem);font-weight:900;text-align:center;color:var(--warm);padding:12px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.row label{min-width:155px;font-weight:600}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
+input[type=number],textarea{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+input[type=number]{width:130px}
+textarea{width:100%;min-height:110px;resize:vertical}
+.metric{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.metric div{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:12px 16px;min-width:140px;flex:1}
+.metric span{display:block;color:var(--muted);font-size:.85rem}
+.metric strong{font-size:1.3rem;color:var(--accent)}
+.simulator{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
+.circuit-box{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px}
+.circuit-box svg{width:100%;height:auto;display:block}
+.answer{border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0;background:var(--bg)}
+.answer label{display:block;margin:7px 0;cursor:pointer}
+.feedback{min-height:28px;font-weight:700;margin:10px 0}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+.btn{border:0;border-radius:10px;padding:11px 18px;background:var(--accent);color:#05242a;font-weight:800;cursor:pointer}
+.btn.secondary{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.steps{padding-left:22px}
+.steps li{margin:7px 0}
+.result-box{border:1px solid var(--line);border-radius:14px;padding:15px;background:var(--soft);margin-top:14px}
+.hidden{display:none!important}
+.footer{text-align:center;color:var(--muted);font-size:.9rem;margin:20px}
+.badge{display:inline-block;border-radius:99px;background:var(--soft);padding:4px 10px;font-size:.82rem}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{position:static}.navlist{display:flex;overflow-x:auto;gap:5px}.navbtn{width:auto;white-space:nowrap;flex:none}.sidebar h2{margin-bottom:4px}.simulator{grid-template-columns:1fr}}
+@media(max-width:560px){.top{gap:7px;padding:8px}.brand-mini{font-size:.82rem}.top small{font-size:.75rem}.tool{padding:5px 7px}.grid3{grid-template-columns:1fr}.shell{padding:12px 10px 40px}.hero,.panel{padding:17px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand-mini">OHM MAKER</div>
+  <div class="progress" role="progressbar" aria-label="Progreso del recurso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div>
+  <small id="progressText">0 de 7</small>
+  <button class="tool" id="fontUp" aria-label="Aumentar texto">A+</button>
+  <button class="tool" id="theme" aria-label="Cambiar tema">Tema</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" aria-label="Navegación del recurso">
+    <h2>Ruta de aprendizaje</h2>
+    <div class="navlist" id="navigation"></div>
+  </aside>
+  <main class="content" id="main" tabindex="-1" aria-live="polite"></main>
+</div>
+<div class="footer">OHM MAKER · Aprende. Experimenta. Crea. · Recurso Educativo Digital</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const sections = [
+ {title:"Bienvenida",short:"Inicio"},
+ {title:"Conoce las magnitudes",short:"Magnitudes"},
+ {title:"Descubre la Ley de Ohm",short:"Ley de Ohm"},
+ {title:"Experimenta",short:"Simulador"},
+ {title:"Resuelve un ejemplo",short:"Ejemplo"},
+ {title:"Comprueba lo aprendido",short:"Evaluación"},
+ {title:"Cierre y reflexión",short:"Cierre"}
+];
+const questions = [
+ {q:"¿Cuál es la unidad de medida de la resistencia eléctrica?",a:["Voltio (V)","Amperio (A)","Ohmio (Ω)","Vatio (W)"],correct:2,why:"La resistencia se mide en ohmios (Ω)."},
+ {q:"Un circuito tiene 10 V y una resistencia de 5 Ω. ¿Qué corriente circula?",a:["0,5 A","2 A","5 A","50 A"],correct:1,why:"I = V ÷ R = 10 ÷ 5 = 2 A."},
+ {q:"Si el voltaje se mantiene constante y aumenta la resistencia, ¿qué sucede con la corriente?",a:["Aumenta","Disminuye","No cambia","Se vuelve cero siempre"],correct:1,why:"La corriente es inversamente proporcional a la resistencia cuando el voltaje permanece constante."},
+ {q:"¿Cuál expresión representa la Ley de Ohm?",a:["V = I × R","V = I + R","R = V × I","I = V × R"],correct:0,why:"La Ley de Ohm se expresa como V = I × R."}
+];
+let state={page:0,done:[],answers:{},font:100,reflection:""};
+try{const saved=JSON.parse(localStorage.getItem("ohmMakerRED")||"null");if(saved)state={...state,...saved};}catch(e){}
+function persist(){try{localStorage.setItem("ohmMakerRED",JSON.stringify(state));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function updateProgress(){
+ const n=state.done.length,p=Math.round(n/7*100);
+ $("#progressFill").style.width=p+"%";$("#progressText").textContent=n+" de 7";
+ $(".progress").setAttribute("aria-valuenow",p);
+ $("#navigation").innerHTML=sections.map((s,i)=>`<button class="navbtn ${state.done.includes(i)?"done":""}" data-page="${i}" ${state.page===i?'aria-current="step"':""}><span class="navnum">${state.done.includes(i)?"✓":i+1}</span>${s.short}</button>`).join("");
+ document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>show(+b.dataset.page)));
+}
+function markDone(i){if(!state.done.includes(i))state.done.push(i);persist();updateProgress();}
+function circuitSVG(){return `<svg viewBox="0 0 560 230" role="img" aria-label="Circuito eléctrico sencillo con batería, resistencia y LED conectados en serie">
+<defs><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<path d="M90 55 H190 M270 55 H420 V175 H90 V55" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+<rect x="190" y="35" width="80" height="40" rx="8" fill="var(--panel)" stroke="var(--warm)" stroke-width="3"/>
+<text x="230" y="60" text-anchor="middle" fill="var(--text)" font-size="16" font-weight="bold">R</text>
+<circle cx="420" cy="55" r="22" fill="#f7d96a" stroke="var(--warm)" stroke-width="3" filter="url(#glow)"/>
+<path d="M410 45 L430 65 M430 45 L410 65" stroke="#8b5a00" stroke-width="2"/>
+<text x="420" y="95" text-anchor="middle" fill="var(--text)" font-size="13">LED</text>
+<rect x="48" y="95" width="84" height="48" rx="8" fill="var(--panel)" stroke="var(--warm)" stroke-width="3"/>
+<path d="M78 105 V133 M101 112 V126" stroke="var(--accent)" stroke-width="4"/>
+<text x="90" y="162" text-anchor="middle" fill="var(--text)" font-size="13">Batería</text>
+<path d="M90 55 V95 M90 143 V175" stroke="var(--accent)" stroke-width="5"/>
+<text x="230" y="105" text-anchor="middle" fill="var(--muted)" font-size="13">Resistencia</text>
+<text x="280" y="205" text-anchor="middle" fill="var(--muted)" font-size="13">Representación conceptual de un circuito en serie</text>
+</svg>`;}
+function page0(){return `<section class="hero">
+ <div class="kicker">Recurso educativo digital · Electrónica básica</div>
+ <h1>OHM MAKER</h1><div class="tagline">Aprende. Experimenta. Crea.</div>
+ <div class="subtitle">Laboratorio interactivo: descubre la Ley de Ohm</div>
+ ${circuitSVG()}
+ <p>¡Bienvenido! En este laboratorio descubrirás cómo se relacionan el voltaje, la corriente y la resistencia. Explora, experimenta con el simulador y demuestra lo que has aprendido.</p>
+ <div class="meta"><span>⏱ 30–40 minutos</span><span>♿ Diseño accesible</span><span>💻 Aprendizaje autónomo</span></div>
+ <div class="section"><button class="btn" id="start">Comenzar el laboratorio →</button></div>
+ </section>
+ <section class="panel section"><h2>Tu misión</h2><p>Al finalizar, podrás reconocer las magnitudes eléctricas fundamentales, explicar su relación mediante la Ley de Ohm y resolver cálculos sencillos en circuitos básicos.</p><div class="callout"><b>Consejo:</b> avanza por las siete pantallas. Puedes volver a los contenidos cuando lo necesites. Tu avance se guarda en este navegador.</div></section>`;}
+function page1(){return `<section class="panel"><span class="badge">Pantalla 2 · Aprende</span><h2>Conoce las magnitudes eléctricas</h2><p>Para entender un circuito, primero debemos reconocer tres magnitudes fundamentales:</p>
+<div class="grid3">
+ <article class="concept"><div class="symbol">V</div><strong>Voltaje</strong><p>Diferencia de potencial eléctrico entre dos puntos.</p><span class="badge">Voltio (V)</span></article>
+ <article class="concept"><div class="symbol">I</div><strong>Corriente</strong><p>Flujo de carga eléctrica que circula por un conductor.</p><span class="badge">Amperio (A)</span></article>
+ <article class="concept"><div class="symbol">R</div><strong>Resistencia</strong><p>Oposición que presenta un elemento al paso de la corriente.</p><span class="badge">Ohmio (Ω)</span></article>
+</div>
+<div class="callout"><b>Recuerda:</b> el voltaje se mide en voltios, la corriente en amperios y la resistencia en ohmios.</div>
+<h3>Comprueba la relación</h3><p>Selecciona la unidad correcta para cada magnitud.</p>
+<div class="answer"><label for="unitV">Voltaje:</label><select id="unitV"><option value="">Selecciona</option><option>Amperio</option><option>Voltio</option><option>Ohmio</option></select>
+<label for="unitI">Corriente:</label><select id="unitI"><option value="">Selecciona</option><option>Amperio</option><option>Voltio</option><option>Ohmio</option></select>
+<label for="unitR">Resistencia:</label><select id="unitR"><option value="">Selecciona</option><option>Amperio</option><option>Voltio</option><option>Ohmio</option></select>
+<button class="btn" id="checkUnits">Comprobar</button><p class="feedback" id="unitFeedback" aria-live="polite"></p></div>
+</section>`;}
+function page2(){return `<section class="panel"><span class="badge">Pantalla 3 · Aprende</span><h2>Descubre la Ley de Ohm</h2>
+<p>La Ley de Ohm explica la relación entre el voltaje, la corriente y la resistencia en un conductor, bajo condiciones físicas constantes.</p>
+<div class="formula">V = I × R</div>
+<div class="grid3">
+ <article class="concept"><div class="symbol">V</div><strong>Voltaje</strong><p>V = I × R</p></article>
+ <article class="concept"><div class="symbol">I</div><strong>Corriente</strong><p>I = V ÷ R</p></article>
+ <article class="concept"><div class="symbol">R</div><strong>Resistencia</strong><p>R = V ÷ I</p></article>
+</div>
+<h3>¿Qué ocurre si cambia una magnitud?</h3>
+<ul><li>Si aumenta el voltaje y la resistencia no cambia, aumenta la corriente.</li><li>Si aumenta la resistencia y el voltaje no cambia, disminuye la corriente.</li></ul>
+<div class="callout"><b>Unidades:</b> V en voltios (V), I en amperios (A) y R en ohmios (Ω). Recuerda que 1 mA = 0,001 A y 1 kΩ = 1000 Ω.</div>
+<p><b>Potencia eléctrica:</b> también puede calcularse con P = V × I y se mide en vatios (W).</p>
+<button class="btn secondary" id="toSimulator">Ir al simulador →</button>
+</section>`;}
+function page3(){return `<section class="panel"><span class="badge">Pantalla 4 · Experimenta</span><h2>¡Es hora de experimentar!</h2>
+<p>Modifica el voltaje y la resistencia. Observa cómo cambia la corriente calculada con I = V ÷ R.</p>
+<div class="simulator">
+ <div>
+  <div class="row"><label for="voltage">Voltaje: <strong id="voltageValue">9 V</strong></label><input id="voltage" type="range" min="1" max="24" value="9" step="1"></div>
+  <div class="row"><label for="resistance">Resistencia: <strong id="resistanceValue">1000 Ω</strong></label><input id="resistance" type="range" min="100" max="2200" value="1000" step="50"></div>
+  <div class="metric"><div><span>Corriente (I)</span><strong id="currentValue">9,00 mA</strong></div><div><span>Potencia (P)</span><strong id="powerValue">81,00 mW</strong></div></div>
+  <div class="callout" id="simExplain" aria-live="polite">Con estos valores, la corriente es 9 mA.</div>
+ </div>
+ <div class="circuit-box">${circuitSVG()}</div>
+</div>
+<h3>Reto de experimentación</h3>
+<p>Configura 5 V y 500 Ω. ¿Qué corriente obtienes?</p>
+<div class="answer"><label for="challengeCurrent">Mi respuesta (mA):</label><input id="challengeCurrent" type="number" min="0" step="0.1" placeholder="Escribe el valor"><button class="btn" id="checkChallenge">Verificar</button><p class="feedback" id="challengeFeedback" aria-live="polite"></p></div>
+</section>`;}
+function page4(){return `<section class="panel"><span class="badge">Pantalla 5 · Ejemplo guiado</span><h2>Resuelve un ejemplo paso a paso</h2>
+<p>Una batería suministra un voltaje de 12 V a una resistencia de 6 Ω. ¿Qué corriente circula por el circuito?</p>
+<div class="callout"><b>Paso 1. Identifica los datos</b><br>V = 12 V<br>R = 6 Ω<br>I = ?</div>
+<div class="callout"><b>Paso 2. Selecciona la fórmula</b><div class="formula">I = V ÷ R</div></div>
+<div class="callout"><b>Paso 3. Sustituye los valores</b><div class="formula">I = 12 ÷ 6</div></div>
+<div class="callout"><b>Paso 4. Escribe el resultado</b><div class="formula">I = 2 A</div>Por el circuito circula una corriente de 2 amperios.</div>
+<h3>Ahora inténtalo tú</h3><p>Un circuito tiene 15 V y una resistencia de 3 Ω. ¿Cuál es la corriente?</p>
+<div class="answer"><label for="exampleAnswer">Corriente calculada (A):</label><input type="number" id="exampleAnswer" step="0.1" placeholder="Tu respuesta"><button class="btn" id="checkExample">Comprobar resultado</button><p class="feedback" id="exampleFeedback" aria-live="polite"></p></div>
+</section>`;}
+function page5(){return `<section class="panel"><span class="badge">Pantalla 6 · Evaluación formativa</span><h2>Comprueba lo aprendido</h2>
+<p>Responde las cuatro preguntas. Cada respuesta correcta vale un punto. Al finalizar recibirás tu resultado y recomendaciones.</p>
+<form id="quizForm">${questions.map((q,i)=>`<fieldset class="answer" style="border:1px solid var(--line)"><legend><b>${i+1}. ${q.q}</b></legend>${q.a.map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join("")}<p class="feedback" id="qfb${i}" aria-live="polite"></p></fieldset>`).join("")}
+<button class="btn" type="submit">Calificar respuestas</button></form>
+<div class="result-box hidden" id="quizResult" aria-live="polite"></div>
+</section>`;}
+function page6(){return `<section class="panel"><span class="badge">Pantalla 7 · Cierre</span><h2>¡Ya puedes aplicar la Ley de Ohm!</h2>
+<p>Has recorrido las magnitudes eléctricas, explorado la relación entre ellas y resuelto ejercicios aplicando la Ley de Ohm. El siguiente paso es llevar este conocimiento a la construcción y simulación de circuitos.</p>
+<div class="callout"><b>Reflexiona:</b> ¿Por qué es importante conocer la resistencia de un circuito antes de conectarlo a una fuente de alimentación?</div>
+<label for="reflection"><b>Escribe tu reflexión:</b></label>
+<textarea id="reflection" placeholder="Explica tu respuesta con tus propias palabras...">${esc(state.reflection)}</textarea>
+<div class="row"><button class="btn secondary" id="saveReflection">Guardar reflexión</button><span class="feedback" id="reflectionFeedback" aria-live="polite"></span></div>
+<div class="result-box"><h3>Lo que aprendiste</h3><ul><li>Identificar voltaje, corriente y resistencia.</li><li>Reconocer sus unidades de medida.</li><li>Aplicar V = I × R y sus despejes.</li><li>Interpretar cómo cambian las magnitudes en un circuito sencillo.</li></ul></div>
+<p class="tagline">¡Felicitaciones, maker! Sigue explorando, experimentando y creando con OHM MAKER.</p>
+<button class="btn" id="restart">Volver al inicio</button>
+</section>`;}
+const renderers=[page0,page1,page2,page3,page4,page5,page6];
+function show(i){state.page=Math.max(0,Math.min(6,i));persist();updateProgress();$("#main").innerHTML=renderers[state.page]();wirePage();window.scrollTo({top:0,behavior:"smooth"});$("#main").focus({preventScroll:true});}
+function wirePage(){
+ const id=state.page;
+ if(id===0)$("#start").onclick=()=>{markDone(0);show(1)};
+ if(id===1)$("#checkUnits").onclick=()=>{const vals=[$("#unitV").value,$("#unitI").value,$("#unitR").value],ok=vals[0]==="Voltio"&&vals[1]==="Amperio"&&vals[2]==="Ohmio";$("#unitFeedback").textContent=ok?"¡Excelente! Relacionaste correctamente las tres magnitudes.":"Revisa las unidades: voltaje–voltio, corriente–amperio y resistencia–ohmio.";$("#unitFeedback").className="feedback "+(ok?"good":"bad");if(ok)markDone(1)};
+ if(id===2)$("#toSimulator").onclick=()=>{markDone(2);show(3)};
+ if(id===3){
+  const calc=()=>{const v=+$("#voltage").value,r=+$("#resistance").value,i=v/r,p=v*i;$("#voltageValue").textContent=v+" V";$("#resistanceValue").textContent=r+" Ω";$("#currentValue").textContent=(i*1000).toFixed(2)+" mA";$("#powerValue").textContent=(p*1000).toFixed(2)+" mW";$("#simExplain").textContent=`Con ${v} V y ${r} Ω circulan ${(i*1000).toFixed(2)} mA. ${v>9?"Al aumentar el voltaje, aumenta la corriente.":r>1000?"Al aumentar la resistencia, disminuye la corriente.":"Cambia una variable y observa el efecto en la corriente."}`;};
+  $("#voltage").oninput=calc;$("#resistance").oninput=calc;calc();
+  $("#checkChallenge").onclick=()=>{const a=Number($("#challengeCurrent").value),f=$("#challengeFeedback");if($("#challengeCurrent").value==="" ){f.textContent="Escribe primero tu resultado.";f.className="feedback bad";return}if(Math.abs(a-10)<.11){f.textContent="¡Correcto! I = 5 ÷ 500 = 0,01 A = 10 mA.";f.className="feedback good";markDone(3)}else{f.textContent="Inténtalo de nuevo. Convierte los amperios a miliamperios: I = 5 ÷ 500 A.";f.className="feedback bad"}};
+ }
+ if(id===4)$("#checkExample").onclick=()=>{const a=Number($("#exampleAnswer").value),f=$("#exampleFeedback");if($("#exampleAnswer").value==="" ){f.textContent="Escribe tu respuesta.";f.className="feedback bad";return}if(Math.abs(a-5)<.01){f.textContent="¡Muy bien! I = 15 ÷ 3 = 5 A.";f.className="feedback good";markDone(4)}else{f.textContent="Revisa el despeje: I = V ÷ R. Divide 15 entre 3.";f.className="feedback bad"}};
+ if(id===5)$("#quizForm").onsubmit=e=>{e.preventDefault();let score=0,answered=0;questions.forEach((q,i)=>{const selected=document.querySelector(`input[name="q${i}"]:checked`),f=$("#qfb"+i);if(!selected){f.textContent="Selecciona una respuesta.";f.className="feedback bad";return}answered++;if(+selected.value===q.correct){score++;f.textContent="Correcto. "+q.why;f.className="feedback good"}else{f.textContent="Revisa: "+q.why;f.className="feedback bad"}});if(answered===4){const r=$("#quizResult");r.classList.remove("hidden");r.innerHTML=`<h3>Tu resultado: ${score} de 4 puntos</h3><p>${score>=3?"¡Buen trabajo! Alcanzaste el resultado esperado.":"Vuelve a revisar las pantallas de magnitudes y Ley de Ohm, y después inténtalo nuevamente."}</p>`;if(score>=3)markDone(5);}};
+ if(id===6){$("#saveReflection").onclick=()=>{state.reflection=$("#reflection").value;persist();$("#reflectionFeedback").textContent="Reflexión guardada en este navegador.";$("#reflectionFeedback").className="feedback good";markDone(6)};$("#restart").onclick=()=>show(0);}
+}
+$("#fontUp").onclick=()=>{state.font=Math.min(130,state.font+10);document.documentElement.style.fontSize=state.font+"%";persist()};
+$("#theme").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==="dark"?"light":"dark"};
+document.documentElement.style.fontSize=state.font+"%";
+show(state.page||0);
+</script>
+</body>
+</html>
